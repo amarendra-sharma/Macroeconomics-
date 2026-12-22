@@ -518,6 +518,7 @@
       <h1 class="page-title" id="myGradesTitle">My Grades</h1>
       <div class="page-sub">Your weighted grade across reading, quizzes, arenas, exams, and assignments — with full detail.</div>
       <div id="myGradesBody" style="margin-top:16px;"></div>
+      <div id="myIntegrityBody" style="margin-top:24px;"></div>
     </section>
 
     <!-- PROGRESS -->
@@ -565,7 +566,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="mn-course-files.js?v=1" data-fam="ma" data-client="sb"></script>
-<script src="mn-proctor.js?v=calc1"></script>
+<script src="mn-proctor.js?v=integ1"></script>
 <script src="ma-diagrams.js?v=macro9"></script>
 <script src="ma-generators.js?v=macro9"></script>
 <script src="ma-generators-b.js?v=macro9"></script>
@@ -1541,7 +1542,7 @@ function switchView(view){
     if(view==='myexams'){ loadMyExams(); }
     if(view==='myassignments'){ loadMyAssignments(); }
     if(view==='mycapstone'){ loadMyCapstone(); }
-    if(view==='mygrades'){ loadMyGrades(); }
+    if(view==='mygrades'){ loadMyGrades(); if(typeof MNProctor!=='undefined' && MNProctor.renderMyIntegrity && $('myIntegrityBody')){ MNProctor.renderMyIntegrity($('myIntegrityBody')); } }
     if(view==='practice'){ /* practice drill retired; use Take graded quiz */ }
     return;
   }
